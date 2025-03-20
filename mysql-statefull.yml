@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mysql-st
+spec:
+  serviceName: "mysql"
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mysql-st
+  template:
+    metadata:
+      labels:
+        app: mysql-st
+    spec:
+      containers:
+        - name: mysql-st
+          image: mysql:latest
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              value: "root"
+            - name: MYSQL_DATABASE
+              value: "lms"
+          volumeMounts:
+            - name: mysql-storage2
+              mountPath: /var/lib/mysql  
+      volumes:
+        - name: mysql-storage2
+          persistentVolumeClaim:
+            claimName: sql-pvc

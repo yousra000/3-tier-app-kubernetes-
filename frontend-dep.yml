@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-dep
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend-dep
+  template:
+    metadata:
+      labels:
+        app: frontend-dep
+    spec:
+      containers:
+      - name: frontend-dep
+        image: yousra000/react-image-2:latest
+        ports:
+        - containerPort: 80
+        env:
+        - name: REACT_APP_BACKEND_URL
+          value: "http://node-backend:4000"
+

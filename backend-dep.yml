@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-dep
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend-dep
+  template:
+    metadata:
+      labels:
+        app: backend-dep
+    spec:
+      containers:
+      - name: backend-dep
+        image: shebogimmy/back-fina:latest
+        env:
+        - name: DB_HOST
+          value: "mysql" 
+        - name: DB_USER
+          value: "root"
+        - name: DB_PASSWORD
+          value: "root"
+        - name: DB_NAME
+          value: "lms"
+        ports:
+        - containerPort: 3000
